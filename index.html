@@ -1,0 +1,493 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEGAVERSE 2.0 | All-in-One Platform</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#0b1020;color:#eef2ff;min-height:100vh}
+header{padding:22px 5%;background:#111a32;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;border-bottom:1px solid #29375d}
+.logo{font-size:25px;font-weight:bold;color:#70e1ff}
+.logo span{color:#a78bfa}
+header small{color:#aab6d3}
+.layout{display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - 75px)}
+aside{background:#111a32;padding:18px;max-height:calc(100vh - 75px);overflow:auto}
+aside h3{color:#8496c0;margin:12px 8px}
+nav button{display:block;width:100%;text-align:left;padding:12px;margin:4px 0;background:transparent;border:0;border-radius:9px;color:#dce5ff;cursor:pointer;font-size:14px}
+nav button:hover,nav button.active{background:#27365d;color:#70e1ff}
+main{padding:30px;min-width:0}
+.hero{padding:28px;border-radius:18px;background:linear-gradient(120deg,#263d79,#673e9a);margin-bottom:25px}
+.hero h1{font-size:30px;margin-bottom:10px}
+.hero p{color:#e1e7ff;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin:20px 0}
+.stat,.card{background:#151f3b;border:1px solid #29375d;border-radius:14px;padding:18px}
+.stat strong{font-size:25px;color:#70e1ff;display:block;margin-bottom:5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:#70e1ff}
+.card h3{margin-bottom:10px}
+.card p{color:#aab6d3;line-height:1.5;font-size:14px}
+h2{margin-bottom:18px}
+h3{margin-bottom:12px}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 12px;background:#0c142a;color:white;border:1px solid #39486e;border-radius:8px}
+textarea{min-height:90px;resize:vertical}
+button.action{padding:11px 16px;border:0;border-radius:8px;background:#6d65e8;color:white;cursor:pointer;font-weight:bold;margin:5px 4px 5px 0}
+button.action:hover{background:#8c83ff}
+button.secondary{background:#344365}
+button.danger{background:#b83d59}
+.item{padding:12px;background:#0c142a;border-radius:8px;margin:8px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.item button{margin:0}
+.muted{color:#9baaca;font-size:13px}
+.result{padding:15px;background:#0c142a;border-radius:9px;margin-top:12px;line-height:1.7}
+.big{font-size:30px;color:#70e1ff;margin:12px 0}
+footer{text-align:center;color:#8291b5;padding:25px}
+.hidden{display:none}
+a{color:#70e1ff}
+@media(max-width:750px){
+ .layout{grid-template-columns:1fr}
+ aside{max-height:250px}
+ main{padding:17px}
+ header{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">MEGA<span>VERSE</span> 2.0</div>
+ <small>30 services • One platform</small>
+</header>
+
+<div class="layout">
+<aside>
+ <h3>MAIN MENU</h3>
+ <nav id="menu"></nav>
+</aside>
+
+<main>
+ <section id="home">
+  <div class="hero">
+   <h1>Welcome to MEGAVERSE 2.0 🚀</h1>
+   <p>Explore shopping, learning, games, entertainment, productivity and more — all in one place.</p>
+   <button class="action" onclick="showModule('Shopping')">Explore Services</button>
+  </div>
+  <div class="stats">
+   <div class="stat"><strong>30</strong>Modules</div>
+   <div class="stat"><strong id="taskCount">0</strong>Tasks saved</div>
+   <div class="stat"><strong id="noteCount">0</strong>Notes saved</div>
+   <div class="stat"><strong id="cartCount">0</strong>Cart items</div>
+  </div>
+  <h2>Explore Modules</h2>
+  <div class="grid" id="homeGrid"></div>
+ </section>
+
+ <section id="app" class="hidden">
+  <button class="action secondary" onclick="goHome()">← Back to Dashboard</button>
+  <h2 id="moduleTitle" style="margin-top:20px"></h2>
+  <div id="moduleContent"></div>
+ </section>
+</main>
+</div>
+<footer>MEGAVERSE 2.0 | All-in-One Web Application</footer>
+
+<script>
+const modules=[
+["Shopping","🛍️","Browse products and add them to your cart."],
+["Food Ordering","🍔","Choose food items and place a demo order."],
+["Games","🎮","Play a Tic-Tac-Toe game."],
+["E-Learning","📚","Explore lessons and mark them completed."],
+["Online Exam","📝","Take a sample multiple-choice exam."],
+["AI Assistant","🤖","Ask questions to a simple demo assistant."],
+["Travel Planner","✈️","Plan your next trip."],
+["Entertainment","🎬","Explore entertainment links."],
+["Job Portal","💼","Browse sample jobs and save applications."],
+["Real Estate","🏠","Explore sample property listings."],
+["Fitness Tracker","💪","Record workouts and track progress."],
+["Banking Demo","🏦","Explore a simulated banking dashboard."],
+["Weather","🌤️","View a sample weather dashboard."],
+["News","📰","Read sample news headlines."],
+["Social Media","📱","Create local social posts."],
+["Chat Room","💬","Send messages in a local demo chat."],
+["Events","🎟️","Explore events and RSVP."],
+["Music Player","🎵","Play generated demo tones."],
+["Library","📖","Search a sample book collection."],
+["Resume Builder","📄","Create and download a resume."],
+["Calculator","🧮","Perform calculations."],
+["To-Do List","✅","Save and manage your tasks."],
+["Notes","🗒️","Create and save notes."],
+["Expense Tracker","💰","Record and calculate expenses."],
+["Quiz","❓","Answer a general knowledge quiz."],
+["Survey","📊","Submit a sample survey."],
+["Pharmacy","💊","Browse sample pharmacy products."],
+["Fashion Store","👕","Explore fashion products."],
+["Customer Support","🎧","Find answers to common questions."],
+["Admin Dashboard","📈","View your local website activity."]
+];
+
+const $=id=>document.getElementById(id);
+const get=(key,def=[])=>{try{return JSON.parse(localStorage.getItem(key))??def}catch{return def}};
+const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+let current="";
+let cart=get("cart");
+let tasks=get("tasks");
+let notes=get("notes");
+let expenses=get("expenses");
+let posts=get("posts");
+let messages=get("messages");
+
+function init(){
+ $("menu").innerHTML=modules.map(m=>`<button onclick="showModule('${m[0]}')">${m[1]} ${m[0]}</button>`).join("");
+ $("homeGrid").innerHTML=modules.map(m=>`<div class="card"><h3>${m[1]} ${m[0]}</h3><p>${m[2]}</p><button class="action" onclick="showModule('${m[0]}')">Open</button></div>`).join("");
+ updateStats();
+}
+function updateStats(){
+ $("taskCount").textContent=tasks.length;
+ $("noteCount").textContent=notes.length;
+ $("cartCount").textContent=cart.length;
+}
+function goHome(){
+ $("home").classList.remove("hidden");
+ $("app").classList.add("hidden");
+}
+function showModule(name){
+ current=name;
+ $("home").classList.add("hidden");
+ $("app").classList.remove("hidden");
+ $("moduleTitle").textContent=name;
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.textContent.includes(name)));
+ render();
+ window.scrollTo(0,0);
+}
+function set(html){$("moduleContent").innerHTML=html}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+const products=[
+ ["Headphones",799],["Smart Watch",1499],["Laptop Bag",599],["Wireless Mouse",399],
+ ["Keyboard",699],["Water Bottle",199]
+];
+const foods=[["Pizza",199],["Burger",99],["Sandwich",79],["French Fries",89],["Juice",59]];
+const pharmacy=[["First Aid Kit",199],["Bandage Pack",49],["Hand Sanitizer",79],["Digital Thermometer",299]];
+const fashion=[["T-Shirt",399],["Jeans",899],["Shoes",1299],["Backpack",699]];
+function addCart(name,price){
+ cart.push({name,price});save("cart",cart);updateStats();alert(name+" added to cart!");
+}
+function productList(list){
+ return `<div class="grid">${list.map(p=>`<div class="card"><h3>${safe(p[0])}</h3><p>Price: ₹${p[1]}</p><button class="action" onclick="addCart('${safe(p[0])}',${p[1]})">Add to Cart</button></div>`).join("")}</div>
+ <h3 style="margin-top:20px">Your Cart</h3><div id="cartList"></div><button class="action" onclick="checkout()">Place Demo Order</button>`;
+}
+function showCart(){
+ $("cartList").innerHTML=cart.length?cart.map((p,i)=>`<div class="item">${safe(p.name)} — ₹${p.price}<button class="action danger" onclick="removeCart(${i})">Remove</button></div>`).join(""):"Your cart is empty.";
+}
+function removeCart(i){cart.splice(i,1);save("cart",cart);updateStats();showCart()}
+function checkout(){
+ if(!cart.length)return alert("Your cart is empty!");
+ let total=cart.reduce((s,p)=>s+p.price,0);
+ alert("Demo order placed! Total: ₹"+total+". No real payment was made.");
+ cart=[];save("cart",cart);updateStats();showCart();
+}
+
+function render(){
+ switch(current){
+ case "Shopping":set(productList(products));showCart();break;
+ case "Food Ordering":set(productList(foods));showCart();break;
+ case "Pharmacy":set("<p class='muted'>Demo product catalogue. This is not a pharmacy or medical service.</p>"+productList(pharmacy));showCart();break;
+ case "Fashion Store":set(productList(fashion));showCart();break;
+ case "Games":game();break;
+ case "E-Learning":learning();break;
+ case "Online Exam":exam();break;
+ case "AI Assistant":ai();break;
+ case "Travel Planner":travel();break;
+ case "Entertainment":set(`<div class="card"><h3>Entertainment Zone</h3><p>Explore videos and movies on these platforms.</p><p><a href="https://www.youtube.com/" target="_blank">YouTube</a></p><p><a href="https://www.netflix.com/" target="_blank">Netflix</a> (subscription may be required)</p></div>`);break;
+ case "Job Portal":jobs();break;
+ case "Real Estate":realestate();break;
+ case "Fitness Tracker":fitness();break;
+ case "Banking Demo":bank();break;
+ case "Weather":weather();break;
+ case "News":news();break;
+ case "Social Media":social();break;
+ case "Chat Room":chat();break;
+ case "Events":events();break;
+ case "Music Player":music();break;
+ case "Library":library();break;
+ case "Resume Builder":resume();break;
+ case "Calculator":calculator();break;
+ case "To-Do List":todo();break;
+ case "Notes":noteApp();break;
+ case "Expense Tracker":expenseApp();break;
+ case "Quiz":quiz();break;
+ case "Survey":survey();break;
+ case "Customer Support":support();break;
+ case "Admin Dashboard":admin();break;
+ default:set("Module not found.");
+ }
+}
+
+// 1 Games
+function game(){
+ set(`<div class="card"><h3>Tic-Tac-Toe</h3><p id="gameStatus">Player X's turn</p><div id="board" class="grid" style="grid-template-columns:repeat(3,80px);gap:8px"></div><button class="action" onclick="game()">Restart</button></div>`);
+ let board=["","","","","","","","",""],turn="X",done=false;
+ const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ function draw(){
+  $("board").innerHTML=board.map((v,i)=>`<button class="action" style="height:75px;font-size:25px" onclick="move(${i})">${v}</button>`).join("");
+ }
+ window.move=i=>{
+  if(done||board[i])return;
+  board[i]=turn;
+  let won=wins.some(w=>w.every(n=>board[n]===turn));
+  if(won){$("gameStatus").textContent="Player "+turn+" wins!";done=true}
+  else if(board.every(Boolean)){$("gameStatus").textContent="Draw!";done=true}
+  else{turn=turn==="X"?"O":"X";$("gameStatus").textContent="Player "+turn+"'s turn"}
+  draw();
+ };
+ draw();
+}
+
+// 2 Learning
+function learning(){
+ let lessons=["Introduction to HTML","CSS Basics","JavaScript Fundamentals","Python Basics","Introduction to IoT"];
+ let done=get("lessons",[]);
+ set(`<h3>Learning Courses</h3>${lessons.map((l,i)=>`<div class="item">${l}<button class="action" onclick="completeLesson(${i})">${done.includes(i)?"Completed ✓":"Mark Complete"}</button></div>`).join("")}<div class="result">Completed: ${done.length}/${lessons.length}</div>`);
+}
+function completeLesson(i){let d=get("lessons",[]);if(!d.includes(i))d.push(i);save("lessons",d);render()}
+
+// 3 Exam
+function exam(){
+ let qs=[["HTML stands for?",["Hyper Text Markup Language","High Text Machine Language","Home Tool Markup Language"],0],["Which tag creates a paragraph?",["<h1>","<p>","<br>"],1],["Which language adds interactivity?",["CSS","HTML","JavaScript"],2],["Which one is a database?",["MySQL","HTML","CSS"],0]];
+ set(`<h3>Basic Computer Science Exam</h3><form id="examForm">${qs.map((q,i)=>`<div class="card"><p>${i+1}. ${q[0]}</p>${q[1].map((o,j)=>`<label style="display:block;margin:10px"><input style="width:auto" type="radio" name="q${i}" value="${j}"> ${safe(o)}</label>`).join("")}</div>`).join("")}<button class="action" type="submit">Submit Exam</button></form><div id="examResult"></div>`);
+ $("examForm").onsubmit=e=>{e.preventDefault();let score=qs.reduce((s,q,i)=>s+(Number(new FormData(e.target).get("q"+i))===q[2]?1:0),0);$("examResult").innerHTML=`<div class="result">Your score: ${score}/${qs.length}</div>`}
+}
+
+// 4 AI demo
+function ai(){
+ set(`<div class="card"><h3>AI Assistant Demo 🤖</h3><p class="muted">This is a simple rule-based assistant, not a live AI model.</p><div id="aiMessages" class="result">Assistant: Hello! Ask me about HTML, CSS, JavaScript or Python.</div><input id="aiInput" placeholder="Type your question"><button class="action" onclick="askAI()">Send</button></div>`);
+}
+function askAI(){
+ let q=$("aiInput").value.trim();if(!q)return;
+ let answer="I am a demo assistant. Try asking about HTML, CSS, JavaScript or Python.";
+ if(/html/i.test(q))answer="HTML is used to create the structure of web pages.";
+ else if(/css/i.test(q))answer="CSS is used to style web pages with colors, layouts and fonts.";
+ else if(/javascript/i.test(q))answer="JavaScript makes websites interactive.";
+ else if(/python/i.test(q))answer="Python is a beginner-friendly programming language.";
+ else if(/hello|hi/i.test(q))answer="Hello! How can I help you?";
+ $("aiMessages").innerHTML+=`<p><b>You:</b> ${safe(q)}</p><p><b>Assistant:</b> ${answer}</p>`;
+ $("aiInput").value="";
+}
+
+// 5 Travel
+function travel(){
+ set(`<div class="card"><h3>Travel Planner ✈️</h3><label>Destination</label><input id="destination" placeholder="Enter destination"><label>Travel date</label><input id="travelDate" type="date"><label>Number of travellers</label><input id="travellers" type="number" min="1" value="1"><button class="action" onclick="saveTrip()">Save Trip</button><div id="tripResult"></div></div>`);
+}
+function saveTrip(){
+ let d=$("destination").value;if(!d)return alert("Enter a destination");
+ let trips=get("trips",[]);trips.push({d,date:$("travelDate").value,n:$("travellers").value});save("trips",trips);
+ $("tripResult").innerHTML="<div class='result'>Trip saved for "+safe(d)+"!</div>";
+}
+
+// 6 Jobs
+function jobs(){
+ let list=["Web Developer","Python Intern","UI/UX Designer","Digital Marketing Intern"];
+ set(`<h3>Available Jobs</h3>${list.map((j,i)=>`<div class="card"><h3>${j}</h3><p>Sample job listing • Entry level</p><button class="action" onclick="applyJob('${j}')">Apply</button></div>`).join("")}<div id="jobResult"></div>`);
+}
+function applyJob(j){let a=get("applications",[]);a.push(j);save("applications",a);$("jobResult").innerHTML=`<div class="result">Demo application saved for ${safe(j)}.</div>`}
+
+// 7 Real estate
+function realestate(){
+ let homes=[["Modern Apartment","Erode",850000],["Family House","Coimbatore",4200000],["Small Flat","Chennai",2500000]];
+ set(`<div class="grid">${homes.map(h=>`<div class="card"><h3>🏠 ${h[0]}</h3><p>Location: ${h[1]}</p><p>Sample price: ₹${h[2].toLocaleString("en-IN")}</p><button class="action" onclick="alert('Demo enquiry saved!')">Enquire</button></div>`).join("")}</div>`);
+}
+
+// 8 Fitness
+function fitness(){
+ set(`<div class="card"><h3>Fitness Tracker</h3><label>Workout activity</label><input id="workout" placeholder="e.g. Walking"><label>Duration (minutes)</label><input id="duration" type="number" min="1"><button class="action" onclick="addWorkout()">Save Workout</button><div id="workoutList"></div></div>`);
+ let w=get("workouts",[]);$("workoutList").innerHTML=w.map(x=>`<div class="item">${safe(x.name)} — ${x.min} min</div>`).join("");
+}
+function addWorkout(){
+ let name=$("workout").value,min=Number($("duration").value);if(!name||min<=0)return alert("Enter workout and duration");
+ let w=get("workouts",[]);w.push({name,min});save("workouts",w);fitness();
+}
+
+// 9 Banking demo
+function bank(){
+ set(`<div class="card"><h3>🏦 Demo Banking Dashboard</h3><p class="muted">No real bank account or money is connected.</p><div class="big">₹<span id="balance">25,000</span></div><label>Demo transaction amount</label><input id="bankAmount" type="number" min="1" placeholder="Amount"><button class="action" onclick="bankChange(1)">Add Demo Money</button><button class="action danger" onclick="bankChange(-1)">Withdraw Demo Money</button><div id="bankResult"></div></div>`);
+ $("balance").textContent=get("demoBalance",25000).toLocaleString("en-IN");
+}
+function bankChange(sign){
+ let n=Number($("bankAmount").value);if(n<=0)return alert("Enter a valid amount");
+ let b=get("demoBalance",25000);if(sign<0&&n>b)return alert("Insufficient demo balance");
+ b+=sign*n;save("demoBalance",b);bank();$("bankResult").innerHTML="<div class='result'>Demo transaction completed.</div>";
+}
+
+// 10 Weather demo
+function weather(){
+ set(`<div class="card"><h3>🌤️ Weather Dashboard</h3><p class="muted">Sample weather only. This is not a live forecast.</p><input id="city" placeholder="Enter city"><button class="action" onclick="showWeather()">Check Sample Weather</button><div id="weatherResult"></div></div>`);
+}
+function showWeather(){let c=$("city").value||"Your city";$("weatherResult").innerHTML=`<div class="result"><div class="big">☀️ 29°C</div>${safe(c)}<p>Sample condition: Sunny</p></div>`}
+
+// 11 News
+function news(){
+ let headlines=["Technology: New innovations in artificial intelligence","Education: Digital learning continues to grow","Science: Researchers explore new discoveries","Environment: Clean energy awareness increases"];
+ set(`<h3>Latest Sample Headlines</h3>${headlines.map((h,i)=>`<div class="card"><h3>${h}</h3><p class="muted">Sample news content for website demonstration.</p></div>`).join("")}<p class="muted">These are example headlines, not live news.</p>`);
+}
+
+// 12 Social
+function social(){
+ set(`<div class="card"><h3>Create a Post</h3><textarea id="postText" placeholder="What's on your mind?"></textarea><button class="action" onclick="addPost()">Publish Post</button></div><div id="postList"></div>`);
+ $("postList").innerHTML=get("posts",[]).map(p=>`<div class="card"><p>${safe(p)}</p><p class="muted">Local demo post</p></div>`).join("");
+}
+function addPost(){let p=$("postText").value.trim();if(!p)return;posts=get("posts",[]);posts.unshift(p);save("posts",posts);social()}
+
+// 13 Chat
+function chat(){
+ set(`<div class="card"><h3>Local Chat Room</h3><p class="muted">Messages are stored only in this browser. No other users can see them.</p><div id="chatMessages"></div><input id="chatInput" placeholder="Write a message"><button class="action" onclick="sendChat()">Send Message</button></div>`);
+ $("chatMessages").innerHTML=messages.map(m=>`<div class="item">${safe(m)}</div>`).join("");
+}
+function sendChat(){let m=$("chatInput").value.trim();if(!m)return;messages=get("messages",[]);messages.push(m);save("messages",messages);chat()}
+
+// 14 Events
+function events(){
+ let ev=["College Tech Fest","Web Development Workshop","Coding Competition","Career Guidance Seminar"];
+ set(`<h3>Upcoming Sample Events</h3>${ev.map(e=>`<div class="card"><h3>🎟️ ${e}</h3><p>Sample event listing</p><button class="action" onclick="rsvp('${e}')">RSVP</button></div>`).join("")}<div id="rsvpResult"></div>`);
+}
+function rsvp(e){let r=get("rsvps",[]);r.push(e);save("rsvps",r);$("rsvpResult").innerHTML=`<div class="result">RSVP saved: ${safe(e)}</div>`}
+
+// 15 Music: generated demo tone
+let audioCtx=null,osc=null,gain=null;
+function music(){
+ set(`<div class="card"><h3>🎵 Mini Music Studio</h3><p>Play a generated demo melody using your browser.</p><div class="big" id="musicStatus">Ready to play</div><button class="action" onclick="playMusic()">▶ Play</button><button class="action danger" onclick="stopMusic()">■ Stop</button><p class="muted">This generates simple electronic notes; it does not stream commercial songs.</p></div>`);
+}
+function playMusic(){
+ stopMusic();
+ audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+ osc=audioCtx.createOscillator();gain=audioCtx.createGain();
+ osc.type="sine";osc.frequency.value=440;gain.gain.value=.08;
+ osc.connect(gain);gain.connect(audioCtx.destination);osc.start();
+ $("musicStatus").textContent="Playing demo tone";
+}
+function stopMusic(){
+ if(osc){try{osc.stop()}catch{}osc=null}
+ if(audioCtx){audioCtx.close();audioCtx=null}
+ let s=$("musicStatus");if(s)s.textContent="Stopped";
+}
+
+// 16 Library
+function library(){
+ let books=["Introduction to HTML","CSS for Beginners","JavaScript Guide","Python Programming","Internet of Things"];
+ set(`<div class="card"><h3>Digital Library</h3><input id="bookSearch" placeholder="Search books" oninput="searchBooks()"><div id="bookList"></div></div>`);
+ searchBooks();
+}
+function searchBooks(){
+ let q=$("bookSearch").value.toLowerCase();
+ $("bookList").innerHTML=["Introduction to HTML","CSS for Beginners","JavaScript Guide","Python Programming","Internet of Things"].filter(b=>b.toLowerCase().includes(q)).map(b=>`<div class="item">📖 ${b}</div>`).join("")||"No books found.";
+}
+
+// 17 Resume
+function resume(){
+ set(`<div class="card"><h3>Resume Builder</h3><input id="rName" placeholder="Full name"><input id="rEmail" placeholder="Email"><input id="rPhone" placeholder="Phone"><input id="rSkills" placeholder="Skills"><textarea id="rEducation" placeholder="Education details"></textarea><textarea id="rAbout" placeholder="Career objective"></textarea><button class="action" onclick="downloadResume()">Download Resume</button></div>`);
+}
+function downloadResume(){
+ let fields=["rName","rEmail","rPhone","rSkills","rEducation","rAbout"].map(id=>$(id).value);
+ if(!fields[0])return alert("Enter your name");
+ let text="RESUME\n\n"+fields.join("\n\n");
+ let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/plain"}));a.download="my_resume.txt";a.click();URL.revokeObjectURL(a.href);
+}
+
+// 18 Calculator
+function calculator(){
+ set(`<div class="card"><h3>Calculator</h3><input id="calcA" type="number" placeholder="First number"><select id="calcOp"><option>+</option><option>-</option><option>*</option><option>/</option><option>%</option></select><input id="calcB" type="number" placeholder="Second number"><button class="action" onclick="calculate()">Calculate</button><div class="big" id="calcResult">Result: 0</div></div>`);
+}
+function calculate(){
+ let a=Number($("calcA").value),b=Number($("calcB").value),op=$("calcOp").value,r;
+ if(op==="+")r=a+b;else if(op==="-")r=a-b;else if(op==="*")r=a*b;else if(op==="/")r=b===0?"Cannot divide by zero":a/b;else r=b===0?"Cannot divide by zero":a%b;
+ $("calcResult").textContent="Result: "+r;
+}
+
+// 19 To-do
+function todo(){
+ set(`<div class="card"><h3>My To-Do List</h3><input id="taskInput" placeholder="Enter a task"><button class="action" onclick="addTask()">Add Task</button><div id="taskList"></div></div>`);
+ tasks=get("tasks",[]);drawTasks();
+}
+function addTask(){let t=$("taskInput").value.trim();if(!t)return;tasks=get("tasks",[]);tasks.push({text:t,done:false});save("tasks",tasks);todo();updateStats()}
+function drawTasks(){
+ $("taskList").innerHTML=tasks.map((t,i)=>`<div class="item"><span style="${t.done?'text-decoration:line-through;color:#8da0c6':''}">${safe(t.text)}</span><span><button class="action" onclick="toggleTask(${i})">✓</button><button class="action danger" onclick="deleteTask(${i})">X</button></span></div>`).join("")||"No tasks yet.";
+}
+function toggleTask(i){tasks[i].done=!tasks[i].done;save("tasks",tasks);todo()}
+function deleteTask(i){tasks.splice(i,1);save("tasks",tasks);todo();updateStats()}
+
+// 20 Notes
+function noteApp(){
+ set(`<div class="card"><h3>My Notes</h3><input id="noteTitle" placeholder="Note title"><textarea id="noteText" placeholder="Write your note..."></textarea><button class="action" onclick="addNote()">Save Note</button><div id="noteList"></div></div>`);
+ notes=get("notes",[]);drawNotes();
+}
+function addNote(){
+ let title=$("noteTitle").value.trim(),body=$("noteText").value.trim();if(!title||!body)return alert("Enter title and note");
+ notes=get("notes",[]);notes.push({title,body});save("notes",notes);noteApp();updateStats();
+}
+function drawNotes(){
+ $("noteList").innerHTML=notes.map((n,i)=>`<div class="item"><div><b>${safe(n.title)}</b><p>${safe(n.body)}</p></div><button class="action danger" onclick="deleteNote(${i})">Delete</button></div>`).join("")||"No notes saved.";
+}
+function deleteNote(i){notes.splice(i,1);save("notes",notes);noteApp();updateStats()}
+
+// 21 Expenses
+function expenseApp(){
+ set(`<div class="card"><h3>Expense Tracker</h3><input id="expenseName" placeholder="Expense name"><input id="expenseAmount" type="number" min="0.01" placeholder="Amount in ₹"><button class="action" onclick="addExpense()">Add Expense</button><div id="expenseList"></div><div class="big" id="expenseTotal"></div></div>`);
+ drawExpenses();
+}
+function addExpense(){
+ let name=$("expenseName").value.trim(),amount=Number($("expenseAmount").value);if(!name||amount<=0)return alert("Enter valid details");
+ expenses=get("expenses",[]);expenses.push({name,amount});save("expenses",expenses);expenseApp();
+}
+function drawExpenses(){
+ let total=expenses.reduce((s,e)=>s+e.amount,0);
+ $("expenseList").innerHTML=expenses.map((e,i)=>`<div class="item">${safe(e.name)} — ₹${e.amount}<button class="action danger" onclick="deleteExpense(${i})">Delete</button></div>`).join("")||"No expenses added.";
+ $("expenseTotal").textContent="Total: ₹"+total.toFixed(2);
+}
+function deleteExpense(i){expenses.splice(i,1);save("expenses",expenses);expenseApp()}
+
+// 22 Quiz
+function quiz(){
+ set(`<div class="card"><h3>General Knowledge Quiz</h3><p id="quizQuestion"></p><div id="quizOptions"></div><div id="quizScore"></div></div>`);
+ let qs=[["What is the capital of India?",["Delhi","Mumbai","Chennai"],0],["How many days are in a week?",["5","7","10"],1],["Which planet is known as the Red Planet?",["Earth","Mars","Venus"],1],["Which is used to style web pages?",["CSS","SQL","Python"],0]];
+ let i=0,score=0;
+ function draw(){
+  if(i>=qs.length){$("quizQuestion").textContent="Quiz completed!";$("quizOptions").innerHTML="";$("quizScore").textContent="Your score: "+score+"/"+qs.length;return}
+  $("quizQuestion").textContent=(i+1)+". "+qs[i][0];
+  $("quizOptions").innerHTML=qs[i][1].map((o,j)=>`<button class="action" onclick="answerQuiz(${j})">${o}</button>`).join("");
+ }
+ window.answerQuiz=n=>{if(n===qs[i][2])score++;i++;draw()};
+ draw();
+}
+
+// 23 Survey
+function survey(){
+ set(`<div class="card"><h3>Website Feedback Survey</h3><label>How do you rate this website?</label><select id="rating"><option>Excellent</option><option>Good</option><option>Satisfactory</option><option>Needs Improvement</option></select><label>Your feedback</label><textarea id="feedback" placeholder="Write feedback"></textarea><button class="action" onclick="submitSurvey()">Submit Survey</button><div id="surveyResult"></div></div>`);
+}
+function submitSurvey(){
+ let r=$("rating").value,f=$("feedback").value;let s=get("surveys",[]);s.push({r,f});save("surveys",s);$("surveyResult").innerHTML="<div class='result'>Thank you for your feedback!</div>";
+}
+
+// 24 Support
+function support(){
+ set(`<div class="card"><h3>Customer Support</h3><p><b>How do I save a note?</b><br>Open Notes, enter a title and message, then select Save Note.</p><hr><br><p><b>How do I add products?</b><br>Open Shopping or Food Ordering and select Add to Cart.</p><hr><br><p><b>How do I create a resume?</b><br>Open Resume Builder, fill in your details and download it.</p><hr><br><p><b>How do I contact the developer?</b><br>Add your own contact details to this section before publishing.</p></div>`);
+}
+
+// 25 Admin
+function admin(){
+ set(`<h3>Website Activity Dashboard</h3><div class="stats">
+ <div class="stat"><strong>${tasks.length}</strong>Tasks</div>
+ <div class="stat"><strong>${notes.length}</strong>Notes</div>
+ <div class="stat"><strong>${cart.length}</strong>Cart items</div>
+ <div class="stat"><strong>${expenses.length}</strong>Expenses</div>
+ <div class="stat"><strong>${posts.length}</strong>Posts</div>
+ <div class="stat"><strong>${messages.length}</strong>Messages</div>
+ </div><div class="card"><h3>Local Data Management</h3><p class="muted">This clears the saved demo data in this browser.</p><button class="action danger" onclick="clearData()">Clear All Demo Data</button></div>`);
+}
+function clearData(){
+ if(!confirm("Delete all saved demo data?"))return;
+ localStorage.clear();cart=[];tasks=[];notes=[];expenses=[];posts=[];messages=[];updateStats();admin();
+}
+init();
+</script>
+</body>
+</html>
